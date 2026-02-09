@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 from agno.agent import Agent
 from agno.models.openai import OpenAIResponses
 from agno.tools.duckduckgo import DuckDuckGoTools
-from agno.tools.search import WebSearchTools
+from agno.tools.websearch import WebSearchTools
 
 from .tools import search_flights_demo, book_flight_demo
 
@@ -37,14 +37,16 @@ class FlightSearchResult(BaseModel):
 class FlightSearchAgent:
     """Agent specialized in flight search operations."""
 
-    def __init__(self, model_id: str = "gpt-4o"):
+    def __init__(self, model_id: str = "gpt-4o", agent_id: str = "flight-search-agent"):
         """Initialize the flight search agent.
 
         Args:
             model_id: The OpenAI model ID to use (default: "gpt-4o")
+            agent_id: Unique ID for the agent (default: "flight-search-agent")
         """
         self.agent = Agent(
             name="FlightSearchAgent",
+            id=agent_id,
             model=OpenAIResponses(id=model_id),
             description="Specialized agent for searching and booking flights",
             tools=[

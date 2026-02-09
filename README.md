@@ -1,6 +1,10 @@
 # A2A Agno Demo
 
-A Python project demonstrating Agno integration, managed with `uv`.
+A Python project demonstrating Agno integration with A2A (Agent-to-Agent) protocol, managed with `uv`.
+
+This project includes two specialized agents:
+- **Hotel Booking Agent**: Searches and books hotels using web search and demo tools
+- **Flight Search Agent**: Searches and books flights using web search and demo tools
 
 ## Setup
 
@@ -18,16 +22,86 @@ UV_CACHE_DIR=/tmp/uv-cache uv sync
 uv add agno
 ```
 
-## Run
+## Running the A2A Server
+
+Start the A2A server to expose both agents via the A2A protocol:
 
 ```bash
-uv run python -m a2a_agno_demo.main
+uv run python -m a2a_agno_demo.a2a_server
 ```
 
-Or activate the virtual environment and run:
+The server will start on `http://localhost:7003` by default.
+
+### Available Agents
+
+- **Hotel Booking Agent**: `/a2a/agents/hotel-booking-agent/`
+- **Flight Search Agent**: `/a2a/agents/flight-search-agent/`
+
+### A2A Endpoints
+
+For each agent, the following endpoints are available:
+
+#### Agent Discovery
+- **Agent Card**: `GET /a2a/agents/{id}/.well-known/agent-card.json`
+  - Returns the agent card describing the agent in A2A format
+
+#### Message Endpoints
+- **Send Message** (non-streaming): `POST /a2a/agents/{id}/v1/message:send`
+  - Sends a message to the agent and returns the complete response
+  
+- **Stream Message**: `POST /a2a/agents/{id}/v1/message:stream`
+  - Sends a message to the agent and streams responses as events
+
+### Example Usage
+
+#### Using curl to send a message:
+
 ```bash
-source .venv/bin/activate
-python -m a2a_agno_demo.main
+# Hotel booking agent
+curl -X POST http://localhost:7003/a2a/agents/hotel-booking-agent/v1/message:send \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Search for hotels in Paris from 2026-03-01 to 2026-03-05 for 2 guests"}'
+
+# Flight search agent
+curl -X POST http://localhost:7003/a2a/agents/flight-search-agent/v1/message:send \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Search for flights from NYC to LAX on 2026-03-01"}'
+```
+
+#### Using Python A2AClient:
+
+```python
+from agno.client.a2a import A2AClient
+
+# Connect to hotel booking agent
+hotel_client = A2AClient("http://localhost:7003/a2a/agents/hotel-booking-agent")
+result = await hotel_client.send_message(message="Search for hotels in Paris")
+
+# Connect to flight search agent
+flight_client = A2AClient("http://localhost:7003/a2a/agents/flight-search-agent")
+result = await flight_client.send_message(message="Search for flights from NYC to LAX")
+```
+
+#### Using RemoteAgent:
+
+```python
+from agno.agent import RemoteAgent
+
+# Hotel booking agent
+hotel_agent = RemoteAgent(
+    base_url="http://localhost:7003",
+    agent_id="hotel-booking-agent",
+    protocol="a2a",
+)
+response = await hotel_agent.arun("Search for hotels in Paris")
+
+# Flight search agent
+flight_agent = RemoteAgent(
+    base_url="http://localhost:7003",
+    agent_id="flight-search-agent",
+    protocol="a2a",
+)
+response = await flight_agent.arun("Search for flights from NYC to LAX")
 ```
 
 ## Development
@@ -43,10 +117,43 @@ uv add <package-name>
 ```
 a2a-agno-demo/
 ├── src/
+│   ├── agents/
+│   │   ├── __init__.py
+│   │   ├── hotel_booking_agent.py    # Hotel booking agent
+│   │   ├── flight_search_agent.py    # Flight search agent
+│   │   └── tools.py                   # Custom demo tools
 │   └── a2a_agno_demo/
 │       ├── __init__.py
-│       └── main.py
+│       ├── main.py                    # Main entry point
+│       └── a2a_server.py             # A2A server setup
 ├── pyproject.toml
 ├── README.md
 └── .gitignore
 ```
+
+## Features
+
+### Agents
+
+Both agents include:
+- **Web Search Tools**: DuckDuckGo and WebSearch for real-time information
+- **Demo Tools**: Custom tools that generate realistic mock data for testing
+- **Structured I/O**: Pydantic models for input validation and output formatting
+
+### Hotel Booking Agent
+
+- Search hotels by location, dates, guests, and rooms
+- Book hotels and receive confirmation details
+- Uses web search for real hotel data or demo tools for mock data
+
+### Flight Search Agent
+
+- Search flights by origin, destination, dates, passengers, and class
+- Book flights and receive confirmation details
+- Supports one-way and round-trip searches
+- Uses web search for real flight data or demo tools for mock data
+
+## References
+
+- [Agno A2A Documentation](https://docs.agno.com/agent-os/interfaces/a2a/introduction)
+- [A2A Protocol Specification](https://a2a-protocol.org/latest/)

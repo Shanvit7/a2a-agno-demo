@@ -14,4 +14,16 @@ Search happens via tools:
 from .hotel_booking_agent import HotelBookingAgent
 from .flight_search_agent import FlightSearchAgent
 
-__all__ = ["HotelBookingAgent", "FlightSearchAgent"]
+
+def get_agents():
+    """Get both agents as Agno Agent objects for use with AgentOS.
+    
+    Returns:
+        tuple: (hotel_agent, flight_agent) - Agno Agent instances
+    """
+    hotel_wrapper = HotelBookingAgent(agent_id="hotel-booking-agent")
+    flight_wrapper = FlightSearchAgent(agent_id="flight-search-agent")
+    return hotel_wrapper.agent, flight_wrapper.agent
+
+
+__all__ = ["HotelBookingAgent", "FlightSearchAgent", "get_agents"]

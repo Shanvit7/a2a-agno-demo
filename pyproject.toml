@@ -5,6 +5,16 @@ description = "A2A Agno Demo Project"
 requires-python = ">=3.11"
 dependencies = [
     "agno",
+    "fastapi",
+    "uvicorn[standard]",
+    "a2a-sdk",
+    "openai",
+    "duckduckgo-search",
+    "ddgs",
+    "pydantic",
+    "PyJWT",
+    "python-jose[cryptography]",
+    "python-multipart",
 ]
 
 [build-system]
