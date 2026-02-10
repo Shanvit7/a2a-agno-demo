@@ -22,7 +22,8 @@ def get_agents():
         tuple: (hotel_agent, flight_agent) - Agno Agent instances
     """
     hotel_wrapper = HotelBookingAgent(agent_id="hotel-booking-agent")
-    flight_wrapper = FlightSearchAgent(agent_id="flight-search-agent")
+    # Use flight-booking-agent to match what the client expects
+    flight_wrapper = FlightSearchAgent(agent_id="flight-booking-agent")
     return hotel_wrapper.agent, flight_wrapper.agent
 
 

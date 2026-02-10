@@ -2,7 +2,7 @@
 
 from pydantic import BaseModel, Field
 from agno.agent import Agent
-from agno.models.openai import OpenAIResponses
+from agno.models.google import Gemini
 from agno.tools.duckduckgo import DuckDuckGoTools
 from agno.tools.websearch import WebSearchTools
 
@@ -34,17 +34,17 @@ class HotelBookingResult(BaseModel):
 class HotelBookingAgent:
     """Agent specialized in hotel booking operations."""
 
-    def __init__(self, model_id: str = "gpt-4o", agent_id: str = "hotel-booking-agent"):
+    def __init__(self, model_id: str = "google/gemini-2.5-flash", agent_id: str = "hotel-booking-agent"):
         """Initialize the hotel booking agent.
 
         Args:
-            model_id: The OpenAI model ID to use (default: "gpt-4o")
+            model_id: The Gemini model ID to use (default: "gemini-3-flash-preview")
             agent_id: Unique ID for the agent (default: "hotel-booking-agent")
         """
         self.agent = Agent(
             name="HotelBookingAgent",
             id=agent_id,
-            model=OpenAIResponses(id=model_id),
+            model=Gemini(id=model_id),
             description="Specialized agent for searching and booking hotels",
             tools=[
                 DuckDuckGoTools(),

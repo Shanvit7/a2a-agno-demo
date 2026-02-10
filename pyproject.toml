@@ -8,7 +8,7 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "a2a-sdk",
-    "openai",
+    "google-genai",
     "duckduckgo-search",
     "ddgs",
     "pydantic",
