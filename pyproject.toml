@@ -4,7 +4,8 @@ version = "0.1.0"
 description = "A2A Agno Demo Project"
 requires-python = ">=3.11"
 dependencies = [
-    "agno",
+    "agno[ollama]",
+    "openai",
     "fastapi",
     "uvicorn[standard]",
     "a2a-sdk",

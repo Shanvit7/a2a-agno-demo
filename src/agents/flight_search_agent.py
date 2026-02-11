@@ -2,7 +2,7 @@
 
 from pydantic import BaseModel, Field
 from agno.agent import Agent
-from agno.models.google import Gemini
+from agno.models.ollama import Ollama
 from agno.tools.duckduckgo import DuckDuckGoTools
 from agno.tools.websearch import WebSearchTools
 
@@ -37,17 +37,23 @@ class FlightSearchResult(BaseModel):
 class FlightSearchAgent:
     """Agent specialized in flight search operations."""
 
-    def __init__(self, model_id: str = "google/gemini-2.5-flash", agent_id: str = "flight-search-agent"):
+    def __init__(
+        self,
+        model_id: str = "qwen3-coder:30b",
+        agent_id: str = "flight-search-agent",
+        model_host: str = "http://devserver.zosma.ai:11434",
+    ):
         """Initialize the flight search agent.
 
         Args:
-            model_id: The Gemini model ID to use (default: "gemini-3-flash-preview")
+            model_id: The Ollama model ID (default: qwen3-coder:30b for reliable tool-calling)
             agent_id: Unique ID for the agent (default: "flight-search-agent")
+            model_host: Ollama server URL (default: "http://devserver.zosma.ai:11434")
         """
         self.agent = Agent(
             name="FlightSearchAgent",
             id=agent_id,
-            model=Gemini(id=model_id),
+            model=Ollama(id=model_id, host=model_host),
             description="Specialized agent for searching and booking flights",
             tools=[
                 DuckDuckGoTools(),

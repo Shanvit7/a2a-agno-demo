@@ -32,6 +32,16 @@ uv run python -m a2a_agno_demo.a2a_server
 
 The server will start on `http://localhost:7003` by default.
 
+### Model Configuration
+
+Agents use `qwen3-coder:30b` by default (better tool-calling than gpt-oss:20b). Override via env vars:
+
+```bash
+AGENT_MODEL_ID=qwen3-coder:30b  # or qwen3-coder:480b-cloud, Nemotron-3-Nano-30B, etc.
+AGENT_MODEL_HOST=http://devserver.zosma.ai:11434
+uv run python -m a2a_agno_demo.a2a_server
+```
+
 ### Available Agents
 
 - **Hotel Booking Agent**: `/a2a/agents/hotel-booking-agent/`
