@@ -167,3 +167,4 @@ Both agents include:
 
 - [Agno A2A Documentation](https://docs.agno.com/agent-os/interfaces/a2a/introduction)
 - [A2A Protocol Specification](https://a2a-protocol.org/latest/)
+- [Mastra Travel Agent Receptionist Demo](https://github.com/Shanvit7/a2a-mastra-demo) – Mastra-based receptionist that calls these agents via A2A
